@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logesh B S — Data & Business Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#050810;--bg2:#090e1a;--bg3:#0d1526;
+--blue:#3b82f6;--blue2:#60a5fa;--cyan:#06b6d4;--cyan2:#22d3ee;
+--purple:#8b5cf6;--purple2:#a78bfa;
+--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+--glow:0 0 20px rgba(59,130,246,0.3);
+--glow2:0 0 40px rgba(139,92,246,0.2);
+--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.08);
+--border:rgba(255,255,255,0.08);--border2:rgba(59,130,246,0.3);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+#cursor{position:fixed;width:12px;height:12px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(6,182,212,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;mix-blend-mode:screen}
+
+/* Particles canvas */
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* Loading screen */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease}
+.loader-ring{width:80px;height:80px;border:2px solid var(--border);border-top-color:var(--cyan);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:2rem}
+.loader-text{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:0.9rem;letter-spacing:0.3em;animation:pulse 1.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+.loader-bar{width:240px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:1.5rem}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));border-radius:2px;animation:fill 2.5s ease-out forwards}
+@keyframes fill{to{width:100%}}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s}
+.nav-brand{
+white-space:nowrap;
+font-size:1.5rem;
+font-weight:700;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;letter-spacing:0.05em;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--cyan);transition:width 0.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--purple));border:none;padding:0.5rem 1.25rem;border-radius:6px;color:#fff;font-size:0.85rem;font-family:'Space Grotesk',sans-serif;cursor:none;transition:all 0.3s;font-weight:500}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(59,130,246,0.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text2);transition:all 0.3s}
+
+/* Main layout */
+main{position:relative;z-index:1}
+section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--cyan);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.gradient-text{background:linear-gradient(135deg,var(--blue2),var(--cyan2),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 2rem;max-width:100%}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-text{}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--cyan);letter-spacing:0.3em;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+.hero-name{
+font-family:'Syne',sans-serif;
+font-size:clamp(2rem,4vw,3rem);
+font-weight:700;
+line-height:1.1;
+margin-bottom:0.8rem;
+opacity:0;
+animation:fadeUp 0.8s 0.5s forwards
+}
+.hero-role{font-size:1.1rem;color:var(--text2);margin-bottom:2rem;line-height:1.7;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.9s forwards}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));border:none;padding:0.85rem 2rem;border-radius:8px;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.9rem;cursor:none;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.4)}
+.btn-outline{background:transparent;border:1px solid var(--border2);padding:0.85rem 2rem;border-radius:8px;color:var(--blue2);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.9rem;cursor:none;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-outline:hover{background:rgba(59,130,246,0.1);border-color:var(--blue2);transform:translateY(-2px)}
+.hero-visual{display:flex;flex-direction:column;align-items:center;opacity:0;animation:fadeUp 0.8s 0.6s forwards}
+.photo-frame{position:relative;width:280px;height:280px}
+.photo-ring{position:absolute;inset:-12px;border-radius:50%;border:1px solid transparent;background:linear-gradient(135deg,var(--blue),var(--cyan),var(--purple)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;animation:rotate 8s linear infinite}
+.photo-ring2{position:absolute;inset:-24px;border-radius:50%;border:1px solid rgba(139,92,246,0.2);animation:rotate 12s linear infinite reverse}
+.photo-img{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--bg3),var(--bg2));border:2px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.profile-photo{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;transform:scale(0.75)}
+.photo-placeholder{font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;background:linear-gradient(135deg,var(--blue2),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.status-badge{background:var(--glass2);backdrop-filter:blur(10px);border:1px solid rgba(34,211,238,0.2);border-radius:30px;padding:0.5rem 1rem;font-size:0.8rem;color:var(--cyan2);margin-top:1.5rem;display:flex;align-items:center;gap:0.5rem}
+.status-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* Typewriter */
+.typewriter{border-right:2px solid var(--cyan);animation:blink 0.8s infinite}
+@keyframes blink{50%{border-color:transparent}}
+
+/* Glass card */
+.glass-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all 0.3s}
+.glass-card:hover{background:var(--glass2);border-color:rgba(59,130,246,0.2);transform:translateY(-4px);box-shadow:var(--glow)}
+
+/* Stats */
+.stats-bar{max-width:1200px;margin:0 auto;padding:0 2rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-card{
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:12px;
+padding:1.5rem;
+text-align:center;
+}
+.stat-card:hover{border-color:var(--border2);box-shadow:var(--glow)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--blue2),var(--cyan2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.8rem;color:var(--text3);margin-top:0.25rem;letter-spacing:0.05em}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text{color:var(--text2);line-height:1.8;font-size:1rem}
+.about-text p{margin-bottom:1.25rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tag{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:20px;padding:0.35rem 0.9rem;font-size:0.8rem;color:var(--blue2)}
+.about-info{display:flex;flex-direction:column;gap:1rem}
+.info-item{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;transition:all 0.3s}
+.info-item:hover{border-color:var(--border2);background:var(--glass2)}
+.info-icon{width:36px;height:36px;background:rgba(59,130,246,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.info-label{font-size:0.75rem;color:var(--text3);margin-bottom:0.15rem}
+.info-value{font-size:0.9rem;color:var(--text);font-weight:500}
+
+/* Timeline */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--blue),var(--purple),transparent)}
+.timeline-item{position:relative;padding-left:2rem;margin-bottom:2.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.5rem;top:0.35rem;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue);border:2px solid var(--bg)}
+.timeline-year{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--cyan);letter-spacing:0.2em;margin-bottom:0.25rem}
+.timeline-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:0.25rem}
+.timeline-sub{font-size:0.9rem;color:var(--text2)}
+.timeline-badge{display:inline-block;margin-top:0.5rem;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:20px;padding:0.25rem 0.75rem;font-size:0.75rem;color:var(--blue2)}
+
+/* Skills */
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:1.5rem;
+align-items:start;
+}
+.skill-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1rem;transition:all 0.4s;position:relative;overflow:hidden}
+.skill-card h3{font-size:1.05rem;margin-bottom:.4rem}
+.skill-card p{font-size:.82rem;line-height:1.45;color:var(--text2)}
+.skill-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,0.05),rgba(139,92,246,0.05));opacity:0;transition:opacity 0.3s}
+.skill-card:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-4px);box-shadow:0 8px 30px rgba(59,130,246,0.15)}
+.skill-card:hover::before{opacity:1}
+.skill-icon{font-size:1.8rem;margin-bottom:1rem}
+.skill-name{font-weight:600;margin-bottom:0.5rem;font-size:1rem}
+.skill-level{font-size:0.8rem;color:var(--text3);margin-bottom:1rem}
+.skill-bar-track{height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* Certs */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.cert-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all .3s;position:relative;overflow:hidden}
+.cert-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple))}
+.cert-card:hover{border-color:rgba(139,92,246,.3);transform:translateY(-4px);box-shadow:0 8px 30px rgba(139,92,246,.15)}
+.cert-org{font-size:.75rem;color:var(--text3);letter-spacing:.1em;margin-bottom:.5rem}
+.cert-name{font-weight:600;font-size:.95rem;margin-bottom:.5rem;line-height:1.4}
+.cert-status{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;padding:.25rem .6rem;border-radius:20px;margin-top:.75rem;margin-bottom:.35rem}
+.cert-status.done{background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)}
+.cert-status.wip{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.2)}
+
+.cert-card .project-link{
+display:inline-flex;
+align-items:center;
+gap:.35rem;
+margin-top:0;
+padding:.45rem .8rem;
+font-size:.78rem;
+border:1px solid var(--border);
+border-radius:8px;
+text-decoration:none;
+color:var(--text2);
+transition:.3s;
+}
+
+.cert-card .project-link:hover{
+border-color:var(--cyan);
+color:var(--cyan);
+background:rgba(34,211,238,.08);
+}
+
+/* Internship */
+.intern-wrapper{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:2.5rem;max-width:800px}
+.intern-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
+.intern-logo{width:56px;height:56px;background:linear-gradient(135deg,#1a3a6b,#2563eb);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:0.75rem;text-align:center;line-height:1.3}
+.intern-org{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700}
+.intern-period{font-size:0.85rem;color:var(--text3);margin-top:0.2rem}
+.intern-skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+.intern-skill{background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:0.85rem;text-align:center}
+.intern-skill-icon{font-size:1.4rem;margin-bottom:0.4rem}
+.intern-skill-name{font-size:0.8rem;color:var(--text2);font-weight:500}
+
+/* Projects */
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+gap:1.5rem;
+align-items:stretch;
+}
+
+.project-card{
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+transition:.4s;
+position:relative;
+display:flex;
+flex-direction:column;
+height:100%;
+}
+
+.project-card:hover{
+border-color:rgba(6,182,212,.3);
+transform:translateY(-6px);
+box-shadow:0 12px 40px rgba(6,182,212,.15);
+}
+
+.project-preview{
+height:160px;
+background:linear-gradient(135deg,var(--bg3),rgba(59,130,246,.1));
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+}
+
+.project-preview-icon{
+font-size:3rem;
+opacity:.6;
+}
+
+.project-preview-grid{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(59,130,246,.1) 1px,transparent 1px),
+linear-gradient(90deg,rgba(59,130,246,.1) 1px,transparent 1px);
+background-size:24px 24px;
+}
+
+.project-body{
+padding:1.5rem;
+display:flex;
+flex-direction:column;
+height:100%;
+}
+
+.project-title{
+font-family:'Syne',sans-serif;
+font-size:1rem;
+font-weight:700;
+margin-bottom:.5rem;
+}
+
+.project-desc{
+font-size:.85rem;
+color:var(--text2);
+line-height:1.6;
+margin-bottom:1rem;
+flex:1;
+}
+
+.project-tags{
+display:flex;
+flex-wrap:wrap;
+gap:.4rem;
+margin-bottom:.8rem;
+}
+
+.project-tag{
+background:rgba(139,92,246,.1);
+border:1px solid rgba(139,92,246,.2);
+border-radius:20px;
+padding:.2rem .6rem;
+font-size:.72rem;
+color:var(--purple2);
+}
+
+.project-links{
+display:flex;
+gap:.6rem;
+flex-wrap:wrap;
+margin-top:.6rem;
+}
+
+.project-link{
+display:inline-flex;
+align-items:center;
+gap:.35rem;
+padding:.45rem .8rem;
+font-size:.78rem;
+color:var(--text2);
+border:1px solid var(--border);
+border-radius:8px;
+text-decoration:none;
+transition:.3s;
+}
+
+.project-link:hover{
+border-color:var(--cyan);
+color:var(--cyan);
+background:rgba(34,211,238,.08);
+}
+
+/* Career roadmap */
+.roadmap{display:flex;flex-direction:column;gap:0;max-width:700px;position:relative}
+.roadmap::before{content:'';position:absolute;left:22px;top:28px;bottom:28px;width:1px;background:linear-gradient(to bottom,var(--blue),var(--purple),var(--cyan))}
+.roadmap-item{display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem 0}
+.roadmap-left{flex-shrink:0;width:44px;display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.roadmap-year-badge{background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:0.25rem 0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--blue2);white-space:nowrap;z-index:1}
+.roadmap-dot{width:10px;height:10px;border-radius:50%;z-index:1;flex-shrink:0}
+.roadmap-dot.past{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.roadmap-dot.current{background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:pulseDot 1.5s infinite}
+.roadmap-dot.future{background:var(--bg2);border:1px solid var(--text3)}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 10px var(--cyan)}50%{box-shadow:0 0 25px var(--cyan)}}
+.roadmap-content{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;flex:1;transition:all 0.3s}
+.roadmap-content:hover{border-color:var(--border2);background:var(--glass2)}
+.roadmap-role{font-weight:600;font-size:0.95rem;margin-bottom:0.2rem}
+.roadmap-detail{font-size:0.8rem;color:var(--text3)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.contact-item{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all 0.3s}
+.contact-item:hover{border-color:var(--border2);background:var(--glass2)}
+.contact-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-label{font-size:0.8rem;color:var(--text3);letter-spacing:0.05em}
+.form-input{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:0.9rem;transition:all 0.3s;outline:none}
+.form-input:focus{border-color:var(--border2);background:var(--glass2);box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.form-input::placeholder{color:var(--text3)}
+textarea.form-input{resize:vertical;min-height:120px}
+
+/* AI Chatbot */
+#ai-chat{position:fixed;bottom:2rem;right:2rem;z-index:5000;font-family:'Space Grotesk',sans-serif}
+.chat-toggle{width:56px;height:56px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:50%;border:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(59,130,246,0.4),0 0 0 0 rgba(59,130,246,0.3);animation:chatPulse 2s infinite;transition:transform 0.3s}
+.chat-toggle:hover{transform:scale(1.1)}
+@keyframes chatPulse{0%,100%{box-shadow:0 4px 20px rgba(59,130,246,0.4),0 0 0 0 rgba(59,130,246,0.3)}50%{box-shadow:0 4px 20px rgba(59,130,246,0.4),0 0 0 10px rgba(59,130,246,0)}}
+.chat-window{position:absolute;bottom:70px;right:0;width:380px;max-height:560px;background:rgba(9,14,26,0.95);backdrop-filter:blur(20px);border:1px solid rgba(59,130,246,0.2);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(59,130,246,0.1);display:none;flex-direction:column}
+.chat-window.open{display:flex}
+.chat-header{padding:1rem 1.25rem;background:rgba(59,130,246,0.08);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem}
+.chat-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.chat-title{font-weight:600;font-size:0.9rem}
+.chat-subtitle{font-size:0.72rem;color:var(--text3)}
+.chat-status{width:7px;height:7px;background:#4ade80;border-radius:50%;margin-left:auto;box-shadow:0 0 6px #4ade80}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;min-height:0}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-track{background:transparent}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.chat-msg{max-width:80%;padding:0.65rem 0.9rem;border-radius:12px;font-size:0.85rem;line-height:1.5}
+.chat-msg.bot{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.15);border-radius:12px 12px 12px 3px;align-self:flex-start;color:var(--text)}
+.chat-msg.user{background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:12px 12px 3px 12px;align-self:flex-end;color:#fff}
+.chat-typing{display:flex;align-items:center;gap:4px;padding:0.65rem 0.9rem;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.15);border-radius:12px 12px 12px 3px;align-self:flex-start;width:fit-content}
+.chat-typing span{width:6px;height:6px;background:var(--blue2);border-radius:50%;animation:typingDot 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:0.2s}
+.chat-typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-quick{padding:0.75rem 1rem;display:flex;flex-wrap:wrap;gap:0.4rem;border-top:1px solid var(--border)}
+.chat-quick-btn{background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:16px;padding:0.3rem 0.7rem;font-size:0.72rem;color:var(--blue2);cursor:none;transition:all 0.2s;font-family:'Space Grotesk',sans-serif}
+.chat-quick-btn:hover{background:rgba(59,130,246,0.15);border-color:var(--blue2)}
+.chat-input-row{display:flex;gap:0.5rem;padding:0.75rem 1rem;border-top:1px solid var(--border)}
+.chat-input{flex:1;background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.9rem;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:0.85rem;outline:none;transition:all 0.3s}
+.chat-input:focus{border-color:var(--border2)}
+.chat-send{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--purple));border:none;border-radius:8px;cursor:none;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:all 0.2s}
+.chat-send:hover{transform:scale(1.05)}
+
+/* Section divider */
+.divider{max-width:1200px;margin:0 auto;padding:0 2rem}
+.divider-line{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Footer */
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text3);font-size:0.85rem}
+footer .foot-brand{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--cyan);margin-bottom:0.5rem}
+.social-links{display:flex;justify-content:center;gap:1rem;margin:1.25rem 0}
+.social-link{width:40px;height:40px;background:var(--glass);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--text2);transition:all 0.3s;text-decoration:none;cursor:none}
+.social-link:hover{border-color:var(--border2);color:var(--blue2);background:rgba(59,130,246,0.1);transform:translateY(-3px)}
+
+/* Achievements */
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.achievement-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all 0.3s;display:flex;gap:1rem;align-items:flex-start}
+.achievement-card:hover{border-color:rgba(139,92,246,0.3);transform:translateY(-3px)}
+.achievement-icon{font-size:1.8rem;flex-shrink:0}
+.achievement-text{}
+.achievement-title{font-weight:600;font-size:0.95rem;margin-bottom:0.3rem}
+.achievement-desc{font-size:0.82rem;color:var(--text3);line-height:1.5}
+
+/* Mobile */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-visual{order:-1;margin-bottom:1rem}
+  .photo-frame{width:180px;height:180px}
+  .photo-img{width:180px;height:180px}
+  .hero-buttons{justify-content:center}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .intern-skills{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+  .hamburger{display:flex}
+  .chat-window{width:calc(100vw - 2rem);right:-0.5rem}
+  section{padding:3.5rem 1.25rem}
+}
+@media(max-width:480px){
+  .stats-bar{grid-template-columns:1fr 1fr;padding:0 1.25rem 2rem}
+  .skills-grid{grid-template-columns:1fr}
+}
+
+#loadingPercent{
+display:block;
+margin-top:15px;
+font-size:28px;
+font-weight:700;
+color:var(--cyan);
+font-family:'Syne',sans-serif;
+letter-spacing:2px;
+}
+
+.internship-actions{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particles -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Loader -->
+<div id="loader" style="display:flex;">
+  <div class="loader-ring"></div>
+  <div class="loader-text">
+INITIALIZING PORTFOLIO OS
+<br><br>
+<span id="loadingPercent">0%</span>
+</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-brand"></div>
+  <ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#tools">Tools</a></li>
+<li><a href="#certs">Certifications</a></li>
+<li><a href="#internship">Internship</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#achievements">Achievements</a></li>
+<li><a href="#career">Career Roadmap</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+  <button class="nav-cta" onclick="document.getElementById('ai-chat-window').classList.toggle('open')">Talk to AI ✦</button>
+  <div class="hamburger" onclick="toggleMobileNav(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">// PORTFOLIO 2.0 — MADURAI, INDIA</div>
+      <h1 class="hero-name">
+<span class="gradient-text">Logesh B S</span>
+</h1>
+      <p class="hero-role">
+        <span id="typewriter" class="typewriter"></span><br>
+        <span style="font-size:0.9rem;color:var(--text3)">B.Com(General)· The Madura College · Madurai</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn-primary">Explore Portfolio →</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+        <button class="btn-outline" onclick="document.getElementById('ai-chat-window').classList.add('open')" style="border-color:rgba(139,92,246,0.4);color:var(--purple2)">✦ Talk to AI</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="photo-frame">
+        <div class="photo-ring"></div>
+        <div class="photo-ring2"></div>
+        <div class="photo-img">
+    <img src="Passport.jpg" alt="Logesh B S" class="profile-photo">
+</div>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Available for Opportunities
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-card reveal">
+    <div class="stat-num">4+</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+  <div class="stat-card reveal">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Core Skills</div>
+  </div>
+  <div class="stat-card reveal">
+    <div class="stat-num">PNB</div>
+    <div class="stat-label">Banking Intern</div>
+  </div>
+  
+</div>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — WHO I AM</div>
+  <h2 class="section-title gradient-text">About Me</h2>
+  <div class="about-grid reveal">
+    <div>
+  <div class="about-text">
+    <p>I'm <strong style="color:var(--text)">Logesh B S</strong>, a B.Com (General) graduate from <strong style="color:var(--text)">The Madura College, Madurai</strong>. I'm passionate about Data Analytics, Business Analytics, and Business Intelligence, using data to solve real-world business problems.</p>
+
+    <p>My technical skills include <strong style="color:var(--text)">Power BI, SQL, MS Excel, Power Query, DAX, Data Modeling, Data Visualization, and Python (Basics)</strong>. I also gained practical banking experience through my internship at <strong style="color:var(--text)">Punjab National Bank</strong>, where I learned banking operations, KYC compliance, digital banking, and RBI guidelines.</p>
+
+    <p>One of my key achievements is developing a <strong style="color:var(--text)">6-page Retail Sales Performance & Business Insights Dashboard</strong> in Power BI using interactive dashboards, KPI cards, DAX measures, Power Query, and data modeling. My goal is to start my career as a <strong style="color:var(--text)">Data Analyst or Business Analyst</strong> and help organizations make smarter business decisions through data.</p>
+  </div>
+</div>
+      <div class="about-tags">
+        <span class="tag">Data Analytics</span>
+<span class="tag">Business Analytics</span>
+<span class="tag">Business Intelligence</span>
+<span class="tag">SQL</span>
+<span class="tag">Power BI</span>
+<span class="tag">MS Excel</span>
+<span class="tag">Python</span>
+<span class="tag">Power Query</span>
+<span class="tag">DAX</span>
+<span class="tag">Data Modeling</span>
+<span class="tag">Data Visualization</span>
+<span class="tag">Banking Operations</span>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="info-item">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">INSTITUTION</div>
+          <div class="info-value">The Madura College, Madurai</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📚</div>
+        <div>
+          <div class="info-label">DEGREE</div>
+          <div class="info-value">B.Com General</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🏦</div>
+        <div>
+          <div class="info-label">INTERNSHIP</div>
+          <div class="info-value">Punjab National Bank</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-label">LANGUAGES</div>
+          <div class="info-value">Tamil · English · Sourashtra</div>
+        </div>
+      </div
+        
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">LOCATION</div>
+          <div class="info-value">Madurai, Tamil Nadu, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">02 — ACADEMIC PATH</div>
+  <h2 class="section-title gradient-text">Education</h2>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-year">2023 — 2026 </div>
+      <div class="timeline-title">B.Com General</div>
+      <div class="timeline-sub">The Madura College, Madurai</div>
+      <div class="timeline-badge">Percentage : 70%</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2021 — 2023</div>
+      <div class="timeline-title">Higher Secondary Education (Class XI - XII)</div>
+      <div class="timeline-sub">Commerce Stream</div>
+      <div class="timeline-sub">Sourashtra boys higher secondary school,Madurai</div>
+      <div class="timeline-badge">Percentage : 73.16% & 84.1%</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2019 — 2021</div>
+      <div class="timeline-title">Secondary Education (Class X)</div>
+      <div class="timeline-sub">Sourashtra boys higher secondary school,Madurai
+      </div>
+      <div class="timeline-badge">Covid 19</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 — TECHNICAL ARSENAL</div>
+  <h2 class="section-title gradient-text">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal" data-skill="85">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-level">Querying · Joins · Aggregations · Subqueries</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="background:linear-gradient(90deg,#3b82f6,#06b6d4)"></div></div>
+    </div>
+    <div class="skill-card reveal" data-skill="85">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Power BI</div>
+      <div class="skill-level">Dashboards · DAX · Data Modeling · Reports</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+    </div>
+    <div class="skill-card reveal" data-skill="70">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Basics</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div>
+    </div>
+    <div class="skill-card reveal" data-skill="90">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Excel</div>
+      <div class="skill-level">Pivot Tables · VLOOKUP · Charts · Formulas</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div>
+    </div>
+    <div class="skill-card reveal" data-skill="95">
+      <div class="skill-icon">🏦</div>
+      <div class="skill-name">Banking Operations</div>
+      <div class="skill-level">KYC · Account Opening · RBI Compliance · CRM</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div></div>
+    </div>
+<div class="skill-card reveal" data-skill="98">
+  <div class="skill-icon">💬</div>
+  <div class="skill-name">Communication</div>
+  <div class="skill-level">Presentations · Reports · Client Interaction</div>
+  <div class="skill-bar-track">
+    <div class="skill-bar-fill" style="background:linear-gradient(90deg,#ec4899,#8b5cf6)"></div>
+  </div>
+</div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<section id="tools">
+  <div class="section-label">04 — TOOLS & TECHNOLOGIES</div>
+  <h2 class="section-title gradient-text">Tools & Technologies</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">MS Excel</div>
+    <div class="skill-card">SQL (MySQL)</div>
+     <div class="skill-card">Power BI</div>
+    <div class="skill-card">Python</div>
+    <div class="skill-card">Tally ERP 9</div>
+    
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">04 — CREDENTIALS</div>
+  <h2 class="section-title gradient-text">Certifications</h2>
+
+  <div class="certs-grid">
+
+    <!-- IBM -->
+    <div class="cert-card reveal">
+      <div class="cert-org">IBM</div>
+      <div class="cert-name">Python 101 for Data Science</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        Fundamentals of Python programming for data analysis and automation workflows.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/Python.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+    <!-- SQL -->
+    <div class="cert-card reveal">
+      <div class="cert-org">Udemy</div>
+      <div class="cert-name">SQL for Beginners</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        Learned SQL fundamentals including database design, querying, joins, aggregations, subqueries, and data management techniques.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/SQL.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+    <!-- CPBFI -->
+    <div class="cert-card reveal">
+      <div class="cert-org">BAJAJ FINSERV · CPBFI</div>
+      <div class="cert-name">Certificate Program in Banking, Finance & Insurance</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        Comprehensive industry training covering banking operations and BFSI sector fundamentals.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/CPBFI.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+    <!-- HR -->
+    <div class="cert-card reveal">
+      <div class="cert-org">BAJAJ FINSERV</div>
+      <div class="cert-name">HR Workshop Certificate</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        Workshop training on HR management, organizational behavior, and workplace skills.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/HR-Workshop.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+    <!-- NCC -->
+    <div class="cert-card reveal">
+      <div class="cert-org">GOVERNMENT OF INDIA</div>
+      <div class="cert-name">NCC Certificate</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        National Cadet Corps training demonstrating leadership, discipline, teamwork, and national service.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/A-Certificate.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+    <!-- Power BI -->
+    <div class="cert-card reveal">
+      <div class="cert-org">INFOSYS SPRINGBOARD</div>
+      <div class="cert-name">Microsoft Power BI</div>
+      <div style="font-size:0.82rem;color:var(--text3);line-height:1.5">
+        Advanced Power BI skills including DAX, Power Query, data modeling, and interactive dashboard development.
+      </div>
+      <div class="cert-status done">✓ Completed</div>
+
+      <a href="certificates/PowerBi.jpg" target="_blank" class="project-link">
+        📄 View Certificate
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+  <div class="section-label">05 — EXPERIENCE</div>
+  <h2 class="section-title gradient-text">Internship</h2>
+
+  <div class="intern-wrapper reveal">
+
+    <div class="intern-header">
+
+      <div class="intern-logo">PNB<br>BANK</div>
+
+      <div style="flex:1">
+        <div class="intern-org">Punjab National Bank</div>
+        <div class="intern-period">Banking Operations Intern · Madurai Branch</div>
+      </div>
+
+      <div class="internship-actions">
+        <a href="internship/Internship-Certificate.jpg" target="_blank" class="btn-primary">
+          📄 View Certificate
+        </a>
+      </div>
+
+    </div>
+
+    <div class="intern-skills">
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">🪪</div>
+        <div class="intern-skill-name">KYC Verification</div>
+      </div>
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">🏦</div>
+        <div class="intern-skill-name">Account Opening</div>
+      </div>
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">🤝</div>
+        <div class="intern-skill-name">Customer Service</div>
+      </div>
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">📱</div>
+        <div class="intern-skill-name">Digital Banking</div>
+      </div>
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">📋</div>
+        <div class="intern-skill-name">RBI Compliance</div>
+      </div>
+
+      <div class="intern-skill">
+        <div class="intern-skill-icon">⚙️</div>
+        <div class="intern-skill-name">Banking Operations</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">06 — WORK SHOWCASE</div>
+  <h2 class="section-title gradient-text">Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <div class="project-preview-grid"></div>
+        <div class="project-preview-icon">📊</div>
+      </div>
+
+      <div class="project-body">
+
+        <div class="project-title">
+          FMCG Brand Loyalty and Its Impact on Sales of Toothpaste Brands in Madurai
+        </div>
+
+        <div class="project-desc">
+          Conducted a consumer research study involving 100 respondents to evaluate brand loyalty and its impact on FMCG sales. Collected and analyzed survey data using Percentage Analysis, Likert Scale Analysis, and Ranking Methods to understand customer preferences and purchasing behavior.
+        </div>
+
+        <div class="project-tags">
+          <span class="project-tag">MS Excel</span>
+          <span class="project-tag">Survey Research</span>
+          <span class="project-tag">Data Analysis</span>
+          <span class="project-tag">Team Leader</span>
+        </div>
+
+        <div class="project-links">
+          <a href="Projects/FMCG-Project.pdf" target="_blank" class="project-link">
+            📄 View Report
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <div class="project-preview-grid"></div>
+        <div class="project-preview-icon">📊</div>
+      </div>
+
+      <div class="project-body">
+
+        <div class="project-title">
+          Retail Sales Performance & Business Insights Dashboard
+        </div>
+
+        <div class="project-desc">
+          Designed and developed a 6-page interactive Power BI dashboard to analyze retail sales performance and generate business insights. Built KPI cards, DAX measures, Power Query transformations, data modeling, interactive slicers, and advanced visualizations to support data-driven decision making.
+        </div>
+
+        <div class="project-tags">
+          <span class="project-tag">Power BI</span>
+          <span class="project-tag">DAX</span>
+          <span class="project-tag">Power Query</span>
+          <span class="project-tag">Data Modeling</span>
+          <span class="project-tag">Data Visualization</span>
+          <span class="project-tag">Business Intelligence</span>
+        </div>
+
+        <div class="project-links">
+
+          <a href="https://github.com/bslogesh2006/Retail-Sales-PowerBI-Dashboard" target="_blank" class="project-link">
+            🐙 GitHub
+          </a>
+
+          <a href="Projects/PowerBI-Project.pdf" target="_blank" class="project-link">
+            📄 Dashboard PDF
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">07 — RECOGNITION</div>
+  <h2 class="section-title gradient-text">Achievements & Leadership</h2>
+
+  <div class="achievements-grid">
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎖️</div>
+      <div class="achievement-text">
+        <div class="achievement-title">NCC A Certificate</div>
+        <div class="achievement-desc">
+          Successfully completed National Cadet Corps (NCC) training, demonstrating leadership, discipline, teamwork, and national service.
+        </div>
+
+        <a href="achievements/A-Certificate.jpg" target="_blank" class="project-link">
+          🖼️ View Certificate
+        </a>
+
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏦</div>
+      <div class="achievement-text">
+        <div class="achievement-title">Punjab National Bank Internship Certificate</div>
+        <div class="achievement-desc">
+          Successfully completed internship training at Punjab National Bank, gaining practical knowledge in banking operations and customer service.
+        </div>
+
+        <a href="achievements/Internship-Certificate.jpg" target="_blank" class="project-link">
+          🖼️ View Certificate
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+<!-- CAREER ROADMAP -->
+<section id="career">
+  <div class="section-label">08 — THE VISION</div>
+  <h2 class="section-title gradient-text">Career Roadmap</h2>
+  <div class="roadmap reveal">
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2026</div>
+        <div class="roadmap-dot current"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">🎓 Graduate — B.Com General</div>
+        <div class="roadmap-detail">The Madura College, Madurai · Completing final year with analytics portfolio</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2026</div>
+        <div class="roadmap-dot future"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">📊 Data Analyst</div>
+        <div class="roadmap-detail">Entry-level role leveraging SQL, Power BI, Excel and Python for business insights</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2027</div>
+        <div class="roadmap-dot future"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">🧩 Business Analyst</div>
+        <div class="roadmap-detail">Bridge data insights with business strategy and stakeholder requirements</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2028</div>
+        <div class="roadmap-dot future"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">🎓 MBA — Analytics / Finance</div>
+        <div class="roadmap-detail">Advanced management degree specializing in analytics and business strategy</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2030</div>
+        <div class="roadmap-dot future"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">📈 Senior Business Analyst</div>
+        <div class="roadmap-detail">Lead complex analytical projects and cross-functional business transformation</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-left">
+        <div class="roadmap-year-badge">2035</div>
+        <div class="roadmap-dot future"></div>
+      </div>
+      <div class="roadmap-content">
+        <div class="roadmap-role">🚀 Analytics Manager / Director</div>
+        <div class="roadmap-detail">Lead analytics teams and drive data strategy at organizational level</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-label">LANGUAGES</div>
+  <h2 class="section-title gradient-text">Languages</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Tamil</h3>
+      <p>Native</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Sourashtra</h3>
+      <p>Native</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>English</h3>
+      <p>Intermediate</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HIRE ME -->
+<section id="hireme">
+  <div class="section-label">WHY HIRE ME</div>
+  <h2 class="section-title gradient-text">Why Hire Me?</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <h3>📊 Analytical Thinking</h3>
+      <p>Strong analytical mindset to interpret data, identify trends, and generate meaningful business insights for better decision-making.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>🏦 Banking Knowledge</h3>
+      <p>Hands-on banking experience in KYC verification, customer service, account opening, and digital banking through PNB internship.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>💼 Business Understanding</h3>
+      <p>Commerce graduate with knowledge of finance, accounting, business operations, and business analytics for organizational growth.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>👨‍💼 Leadership Experience</h3>
+      <p>Developed leadership through NCC activities and by leading the FMCG research project with effective teamwork and coordination.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>🚀 Quick Learner</h3>
+      <p>Continuously learning SQL, Power BI, Python, DAX, and Power Query to strengthen technical and analytical skills.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>🧩 Problem Solver</h3>
+      <p>Enjoy solving business problems using logical thinking, data analysis, and technology-driven solutions for better outcomes.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>💻 Technical Skills</h3>
+      <p>Hands-on knowledge of SQL, Power BI, MS Excel, Python, Power Query, DAX, and data visualization techniques.</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>📈 Project Experience</h3>
+      <p>Built Power BI dashboards and completed FMCG research projects using real-world datasets to deliver valuable business insights.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-label">RESUME</div>
+  <h2 class="section-title gradient-text">Resume</h2>
+
+  <div class="glass-card" style="text-align:center">
+    <h3>My Resume</h3>
+    <br>
+
+   <a href="resume.pdf" target="_blank" class="btn-primary">
+   View Resume
+</a>
+
+<a href="resume.pdf" download class="btn-outline">
+   Download Resume
+</a>
+  </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">09 — LET'S CONNECT</div>
+  <h2 class="section-title gradient-text">Contact Me</h2>
+
+  <div class="contact-grid">
+
+    <div class="contact-info">
+
+      <!-- Email -->
+      <div class="contact-item reveal">
+        <div class="contact-icon" style="background:rgba(59,130,246,0.15)">📧</div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text3)">EMAIL</div>
+          <a href="mailto:logeshbs2006@gmail.com" style="font-size:0.9rem;font-weight:500;color:var(--text);text-decoration:none;">
+            logeshbs2006@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="contact-item reveal">
+        <div class="contact-icon" style="background:rgba(139,92,246,0.15)">📱</div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text3)">PHONE</div>
+          <a href="tel:+919976173434" style="font-size:0.9rem;font-weight:500;color:var(--text);text-decoration:none;">
+            +91 99761 73434
+          </a>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="contact-item reveal">
+        <div class="contact-icon" style="background:rgba(6,182,212,0.15)">📍</div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text3)">LOCATION</div>
+          <div style="font-size:0.9rem;font-weight:500">
+            Madurai, Tamil Nadu, India
+          </div>
+        </div>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="contact-item reveal">
+        <div class="contact-icon" style="background:rgba(34,197,94,0.15)">💼</div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text3)">LINKEDIN</div>
+          <a href="https://www.linkedin.com/in/logeshbs" target="_blank" style="font-size:0.9rem;font-weight:500;color:var(--cyan);text-decoration:none;">
+            linkedin.com/in/logeshbs
+          </a>
+        </div>
+      </div>
+
+      <!-- GitHub -->
+      <div class="contact-item reveal">
+        <div class="contact-icon" style="background:rgba(255,255,255,0.10)">🐙</div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text3)">GITHUB</div>
+          <a href="https://github.com/bslogesh2006" target="_blank" style="font-size:0.9rem;font-weight:500;color:var(--cyan);text-decoration:none;">
+            github.com/bslogesh2006
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <form class="contact-form reveal"
+      action="https://formsubmit.co/b.s.logesh187@gmail.com"
+      method="POST">
+
+      <div class="form-group">
+        <label class="form-label">NAME</label>
+        <input type="text" name="name" class="form-input" placeholder="Your name" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">EMAIL</label>
+        <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">MESSAGE</label>
+        <textarea name="message" class="form-input" placeholder="Tell me about an opportunity..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
+        Send Message →
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">LOGESH B S</div>
+
+  <div style="color:var(--text3);font-size:0.82rem;margin-bottom:1rem">
+    Data Analyst · Business Analyst · MBA Aspirant
+  </div>
+
+  <div class="social-links">
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/logeshbs" target="_blank" class="social-link" title="LinkedIn">
+      💼
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/bslogesh2006" target="_blank" class="social-link" title="GitHub">
+      🐙
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:logeshbs2006@gmail.com" class="social-link" title="Email">
+      📧
+    </a>
+
+    <!-- Resume -->
+    <a href="resume.pdf" target="_blank" class="social-link" title="Resume">
+      📄
+    </a>
+
+  </div>
+
+  <div>
+    © 2026 Logesh B S · Built with passion from Madurai, Tamil Nadu
+  </div>
+</footer>
+
+<!-- AI CHATBOT -->
+<div id="ai-chat">
+  <div class="chat-window" id="ai-chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <div class="chat-title">Logesh AI Assistant</div>
+        <div class="chat-subtitle">Ask me anything about Logesh</div>
+      </div>
+      <div class="chat-status"></div>
+      <button onclick="document.getElementById('ai-chat-window').classList.remove('open')" style="background:none;border:none;color:var(--text3);cursor:none;font-size:1.1rem;margin-left:0.5rem">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        👋 Hello! I'm Logesh AI Assistant. Ask me anything about Logesh's education, skills, certifications, internship, projects, and career goals. I'm here to help recruiters and collaborators learn more!
+      </div>
+    </div>
+    <div class="chat-quick" id="chat-quick">
+      <button class="chat-quick-btn" onclick="quickAsk('About Me')">About Me</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Skills')">Skills</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Certifications')">Certs</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Internship')">Internship</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Projects')">Projects</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Why hire Logesh?')">Why Hire?</button>
+      <button class="chat-quick-btn" onclick="quickAsk('Career goals')">Career</button>
+      <button class="chat-quick-btn" onclick="quickAsk('How to contact Logesh?')">Contact</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" placeholder="Ask about Logesh..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="document.getElementById('ai-chat-window').classList.toggle('open')">✦</button>
+</div>
+
+<script>
+// ========== CURSOR ==========
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,[class*="btn"],[class*="card"],[class*="quick-btn"],[class*="link"]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.6)';ring.style.borderColor='rgba(6,182,212,0.8)'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(6,182,212,0.5)'});
+});
+
+
+// ========== LOADER ==========
+window.onload=function(){
+
+let percent=0;
+
+const txt=document.getElementById("loadingPercent");
+
+const timer=setInterval(()=>{
+
+percent++;
+
+txt.textContent=percent+"%";
+
+if(percent>=100){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},800);
+
+},300);
+
+}
+
+},18);
+
+};
+
+// ========== PARTICLES ==========
+const canvas=document.getElementById('particles-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+function Particle(){
+  this.x=Math.random()*W;this.y=Math.random()*H;
+  this.vx=(Math.random()-.5)*0.3;this.vy=(Math.random()-.5)*0.3;
+  this.r=Math.random()*1.5+0.5;this.life=Math.random();
+}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${i%2?59:6},${i%2?130:182},${i%2?246:212},${0.3+p.life*0.3})`;ctx.fill();
+    particles.forEach((q,j)=>{
+      if(j<=i)return;
+      const dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(59,130,246,${0.15*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ========== TYPEWRITER ==========
+const roles=['Data Analyst','Business Analyst','MBA Aspirant','Analytics Enthusiast'];
+let ri=0,ci=0,del=false;
+const tw=document.getElementById('typewriter');
+function typeWriter(){
+  const cur=roles[ri];
+  if(!del){
+    tw.textContent=cur.slice(0,ci+1);ci++;
+    if(ci===cur.length){del=true;setTimeout(typeWriter,1800);return}
+  }else{
+    tw.textContent=cur.slice(0,ci-1);ci--;
+    if(ci===0){del=false;ri=(ri+1)%roles.length}
+  }
+  setTimeout(typeWriter,del?50:80);
+}
+setTimeout(typeWriter,3200);
+
+// ========== SCROLL REVEAL ==========
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.dataset.skill){
+        const bar=e.target.querySelector('.skill-bar-fill');
+        if(bar)setTimeout(()=>{bar.style.width=e.target.dataset.skill+'%'},200);
+      }
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ========== MOBILE NAV ==========
+function toggleMobileNav(btn){
+  const links=document.querySelector('.nav-links');
+  links.style.display=links.style.display==='flex'?'none':'flex';
+  links.style.flexDirection='column';
+  links.style.position='absolute';
+  links.style.top='60px';
+  links.style.left='0';
+  links.style.right='0';
+  links.style.background='rgba(5,8,16,0.98)';
+  links.style.padding='1.5rem 2rem';
+  links.style.borderBottom='1px solid rgba(255,255,255,0.08)';
+}
+
+// ========== CHATBOT ==========
+async function sendToAI(userMsg){
+
+const lower = userMsg.toLowerCase();
+let reply = "";
+
+if(lower.includes("hi") || lower.includes("hello")){
+reply = "Hello! 👋 Welcome to Logesh B S Portfolio. How can I help you today?";
+}
+else if(lower.includes("about")){
+reply = "Logesh B S is a B.Com (General)student at The Madura College, Madurai. He is passionate about Data Analytics, Business Analytics, Banking, Finance, and Business Intelligence.";
+}
+else if(lower.includes("tell me about yourself") || lower.includes("introduce yourself")){
+reply="Hi! I'm Logesh B S, a B.Com (General) graduate from The Madura College, Madurai. I am passionate about Data Analytics, Business Analytics, SQL, Power BI, Excel, and Business Intelligence.";
+}
+else if(lower.includes("your name") || lower.includes("who are you")){
+reply="My name is Logesh B S.";
+}
+else if(lower.includes("age")){
+reply="I am a young graduate focused on building my career in Data Analytics and Business Intelligence.";
+}
+else if(lower.includes("technical skills")){
+reply="My technical skills include SQL, Microsoft Excel, Power BI, Python Basics, Data Analysis, Data Visualization, Power Query, DAX, GitHub, and Business Intelligence.";
+}
+else if(lower.includes("soft skills")){
+reply="My soft skills include Leadership, Teamwork, Communication, Time Management, Critical Thinking, Adaptability, and Problem Solving.";
+}
+else if(lower.includes("software")){
+reply="I work with Microsoft Excel, Power BI, MySQL, VS Code, GitHub, Microsoft Office, and basic Python.";
+}
+else if(lower.includes("database")){
+reply="I have practical knowledge of MySQL including database creation, tables, joins, views, constraints, aggregate functions, and analytical queries.";
+}
+else if(lower.includes("best skill")){
+reply="My strongest technical skills are SQL, Excel, Power BI, and Data Analysis.";
+}
+else if(lower.includes("favorite project")){
+reply="My favorite project is the Retail Sales Performance & Business Insights Dashboard developed using Microsoft Power BI.";
+}
+else if(lower.includes("power bi dashboard")){
+reply="The Power BI Dashboard includes KPI Cards, DAX Measures, Power Query transformations, interactive charts, slicers, and business insights.";
+}
+else if(lower.includes("fmcg")){
+reply="My FMCG project analyzed Brand Loyalty and its Impact on Toothpaste Sales in Madurai using survey data from 100 respondents.";
+}
+else if(lower.includes("how many project")){
+reply="I have completed academic projects including the FMCG Research Project and Retail Sales Performance Dashboard, along with SQL practice projects.";
+}
+else if(lower.includes("project tools")){
+reply="My projects use SQL, Microsoft Excel, Power BI, Power Query, DAX, and Survey Research techniques.";
+}
+else if(lower.includes("internship experience")){
+reply="My internship at Punjab National Bank gave me practical experience in KYC Verification, Account Opening, Customer Service, Digital Banking, RBI Compliance, and Banking Operations.";
+}
+else if(lower.includes("responsibilities")){
+reply="My responsibilities included assisting with KYC verification, account opening, customer support, digital banking, and learning banking procedures.";
+}
+else if(lower.includes("banking")){
+reply="I have knowledge of banking operations, KYC verification, account opening, RBI compliance, digital banking, and customer service.";
+}
+else if(lower.includes("certificate list")){
+reply="My certifications include IBM Python 101, SQL for Beginners, Microsoft Power BI, CPBFI, HR Workshop, and NCC Certificate.";
+}
+else if(lower.includes("currently learning")){
+reply="I am continuously improving my SQL, Power BI, Python, Excel, and Business Analytics skills by building projects.";
+}
+else if(lower.includes("why analytics")){
+reply="I enjoy solving business problems using data and creating dashboards that help organizations make better decisions.";
+}
+else if(lower.includes("business analyst")){
+reply="Business Analysis combines my commerce background with technical analytics skills, making it the career path I want to pursue.";
+}
+else if(lower.includes("future plan")){
+reply="My future plan is to gain industry experience as a Data Analyst, pursue an MBA in Business Analytics, and grow into a Business Analytics leadership role.";
+}
+else if(lower.includes("communication")){
+reply="I believe clear communication and teamwork are essential for delivering successful business solutions.";
+}
+else if(lower.includes("leadership")){
+reply="My leadership skills were developed through NCC activities, academic projects, and collaborative teamwork.";
+}
+else if(lower.includes("problem solving")){
+reply="I enjoy analyzing business problems, identifying patterns in data, and providing data-driven solutions.";
+}
+else if(lower.includes("teamwork")){
+reply="I enjoy working in teams, sharing ideas, and collaborating to achieve project goals effectively.";
+}
+else if(lower.includes("portfolio")){
+reply="This portfolio showcases my education, internship, technical skills, certifications, projects, achievements, resume, GitHub, and career goals.";
+}
+else if(lower.includes("open source")){
+reply="My Power BI project source code and related work are available on my GitHub repository.";
+}
+else if(lower.includes("contact me")){
+reply="You can contact me at logeshbs2006@gmail.com or connect with me through LinkedIn and GitHub from the Contact section.";
+}
+else if(lower.includes("college")){
+reply="I completed my B.Com (General) at The Madura College, Madurai.";
+}
+else if(lower.includes("degree")){
+reply="I hold a Bachelor of Commerce (B.Com General) degree.";
+}
+else if(lower.includes("graduation") || lower.includes("graduate")){
+reply="I completed my B.Com (General) from The Madura College, Madurai.";
+}
+else if(lower.includes("percentage") || lower.includes("cgpa")){
+reply="My B.Com percentage is 64.2% and I scored 84.1% in Higher Secondary School.";
+}
+else if(lower.includes("school")){
+reply="I completed Higher Secondary Education at Sourashtra Higher Secondary School.";
+}
+else if(lower.includes("location") || lower.includes("where are you from")){
+reply="I am from Madurai, Tamil Nadu, India.";
+}
+else if(lower.includes("language")){
+reply="I can communicate in English, Tamil, and Sourashtra.";
+}
+else if(lower.includes("strength")){
+reply="My strengths include analytical thinking, communication, leadership, teamwork, adaptability, and problem-solving.";
+}
+else if(lower.includes("weakness")){
+reply="I continuously improve my technical skills through projects and online learning while gaining practical experience.";
+}
+else if(lower.includes("hobbies")){
+reply="My hobbies include learning new technologies, building dashboards, listening to music, and exploring business analytics.";
+}
+else if(lower.includes("goal")){
+reply="My goal is to become a Data Analyst, then Business Analyst, and later pursue an MBA in Business Analytics.";
+}
+else if(lower.includes("dream company")){
+reply="I aspire to work in organizations where I can solve business problems using data and continue learning.";
+}
+else if(lower.includes("experience")){
+reply="I completed a Punjab National Bank internship and developed multiple SQL, Excel, Power BI, and Business Analytics projects.";
+}
+else if(lower.includes("internship duration")){
+reply="I completed a 20-day internship at Punjab National Bank.";
+}
+else if(lower.includes("why hire")){
+reply="I combine a commerce background with technical skills in SQL, Excel, Power BI, and Python, along with practical internship and project experience.";
+}
+else if(lower.includes("available for work") || lower.includes("job available")){
+reply="Yes. I am open to internship and entry-level opportunities in Data Analytics, Business Analytics, and Business Intelligence.";
+}
+else if(lower.includes("relocation")){
+reply="Yes, I am open to relocation for the right opportunity.";
+}
+else if(lower.includes("salary")){
+reply="As a fresher, my priority is learning, career growth, and contributing to the organization.";
+}
+else if(lower.includes("resume link")){
+reply="You can download my resume from the Resume section of this portfolio.";
+}
+else if(lower.includes("linkedin")){
+reply="Visit my LinkedIn profile from the Contact section of this portfolio.";
+}
+else if(lower.includes("github")){
+reply="You can explore my GitHub projects here: https://github.com/bslogesh2006";
+}
+else if(lower.includes("thank")){
+reply="You're welcome! Feel free to ask anything about my education, skills, internship, projects, or certifications.";
+}
+else if(lower.includes("education")){
+reply = "Logesh B S is pursuing B.Com General at The Madura College, Madurai (2023-2026). He completed Higher Secondary Education with 84.1%.";
+}
+else if(lower.includes("sql")){
+reply = "Logesh has practical SQL skills including Database Creation, Tables, Primary Keys, Foreign Keys, INSERT, UPDATE, DELETE, SELECT Queries, WHERE Clause, ORDER BY, GROUP BY, HAVING, Aggregate Functions, Joins, Subqueries, Views, Constraints, Data Analysis, and Business Reporting.";
+}
+else if(lower.includes("excel")){
+reply = "Logesh has Excel skills including Pivot Tables, VLOOKUP, XLOOKUP, IF Functions, Conditional Formatting, Charts, Data Cleaning, Dashboard Creation, and Business Reporting.";
+}
+else if(lower.includes("power bi")){
+reply = "Logesh has Power BI skills including Data Import, Data Cleaning, Data Modeling, Relationships, DAX Basics, Measures, KPI Cards, Interactive Dashboards, Charts, Filters, and Business Reporting.";
+}
+else if(lower.includes("python")){
+reply = "Logesh has Python fundamentals including Variables, Loops, Functions, Lists, Dictionaries, File Handling, Pandas, NumPy, and Data Analysis basics.";
+}
+else if(lower.includes("skills") || lower.includes("all skills")){
+reply = "Logesh's skills include SQL, Power BI, Excel, Python Basics, Banking Operations, Business Analysis, Data Visualization, Communication Skills, Leadership, Teamwork, Problem Solving, and Analytical Thinking.";
+}
+else if(lower.includes("internship")){
+reply = "Logesh completed a Punjab National Bank Internship and gained experience in KYC Verification, Account Opening, Customer Service, Digital Banking, RBI Compliance, and Banking Operations.";
+}
+else if(lower.includes("certification") || lower.includes("certificate")){
+reply = "Certifications include IBM Python 101 for Data Science, CPBFI by Bajaj Finserv, HR Workshop Certificate, and NCC Certificate.";
+}
+else if(lower.includes("project")){
+reply = "Projects include FMCG Brand Loyalty Research Project, SQL Analytics Projects, Sales Dashboard, Banking Analytics Dashboard, and Business Analytics Projects.";
+}
+else if(lower.includes("career")){
+reply = "Career Goal: Data Analyst → Business Analyst → MBA Business Analytics → Analytics Manager.";
+}
+else if(lower.includes("resume")){
+reply = "You can view or download Logesh's Resume from the Resume section of this portfolio.";
+}
+else if(lower.includes("contact")){
+reply = "Email: logeshbs2006@gmail.com | Phone: +91 9976173434 | Location: Madurai, Tamil Nadu, India.";
+}
+else{
+reply = "Ask me about Logesh's Education, Skills, SQL, Excel, Power BI, Python, Internship, Certifications, Projects, Resume, Contact Details, or Career Goals.";
+}
+
+
+
+addMsg(reply,'bot');
+}
+
+// ===== ADD MESSAGE =====
+function addMsg(text, role){
+const chat = document.getElementById('chat-messages');
+
+const div = document.createElement('div');
+div.className = 'chat-message ' + role;
+div.innerHTML = text;
+
+chat.appendChild(div);
+chat.scrollTop = chat.scrollHeight;
+}
+
+// ===== SEND CHAT =====
+async function sendChat(){
+const inp = document.getElementById('chat-input');
+const msg = inp.value.trim();
+
+if(!msg) return;
+
+inp.value = '';
+addMsg(msg,'user');
+sendToAI(msg);
+}
+
+// ===== QUICK BUTTONS =====
+function quickAsk(q){
+addMsg(q,'user');
+sendToAI(q);
+}
+
+// ===== BACK TO TOP =====
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+if(window.scrollY>300){
+topBtn.style.display="flex";
+}else{
+topBtn.style.display="none";
+}
+});
+
+topBtn.onclick=()=>{
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+};
+
+
+</script>
+
+<button id="topBtn" title="Back to Top">↑</button>
+
+
+
+</body>
+</html>
