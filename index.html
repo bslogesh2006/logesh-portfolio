@@ -437,7 +437,31 @@ justify-content:flex-end;
 align-items:center;
 }
 
+/* Desktop only custom cursor */
+@media (max-width:768px){
 
+body{
+cursor:auto;
+}
+
+#cursor,
+#cursor-ring{
+display:none !important;
+}
+
+a,
+button,
+.project-link,
+.btn-primary,
+.btn-outline,
+.chat-toggle,
+.chat-send,
+.chat-quick-btn{
+cursor:pointer !important;
+}
+
+}
+  
 </style>
 </head>
 <body>
@@ -1179,7 +1203,7 @@ INITIALIZING PORTFOLIO OS
         <div class="contact-icon" style="background:rgba(59,130,246,0.15)">📧</div>
         <div>
           <div style="font-size:0.75rem;color:var(--text3)">EMAIL</div>
-          <a href="mailto:logeshbs2006@gmail.com" style="font-size:0.9rem;font-weight:500;color:var(--text);text-decoration:none;">
+          <a href="mailto:b.s.logesh187@gmail.com" style="font-size:0.9rem;font-weight:500;color:var(--text);text-decoration:none;">
             b.s.logesh187@gmail.com
           </a>
         </div>
@@ -1506,7 +1530,7 @@ else if(lower.includes("certificate list")){
 reply="My certifications include IBM Python 101, SQL for Beginners, Microsoft Power BI, CPBFI, HR Workshop, and NCC Certificate.";
 }
 else if(lower.includes("currently learning")){
-reply="I am continuously improving my SQL, Power BI, Python, Excel, and Business Analytics skills by building projects.";
+reply="I am continuously improving Python and Business Analytics skills by building projects.";
 }
 else if(lower.includes("why analytics")){
 reply="I enjoy solving business problems using data and creating dashboards that help organizations make better decisions.";
@@ -1536,7 +1560,7 @@ else if(lower.includes("open source")){
 reply="My Power BI project source code and related work are available on my GitHub repository.";
 }
 else if(lower.includes("contact me")){
-reply="You can contact me at logeshbs2006@gmail.com or connect with me through LinkedIn and GitHub from the Contact section.";
+reply="You can contact me at b.s.logesh187@gmail.com or connect with me through LinkedIn and GitHub from the Contact section.";
 }
 else if(lower.includes("college")){
 reply="I completed my B.Com (General) at The Madura College, Madurai.";
@@ -1638,7 +1662,7 @@ else if(lower.includes("resume")){
 reply = "You can view or download Logesh's Resume from the Resume section of this portfolio.";
 }
 else if(lower.includes("contact")){
-reply = "Email: logeshbs2006@gmail.com | Location: Madurai, Tamil Nadu, India.";
+reply = "Email: b.s.logesh187@gmail.com | Location: Madurai, Tamil Nadu, India.";
 }
 else{
 reply = "Ask me about Logesh's Education, Skills, SQL, Excel, Power BI, Python, Internship, Certifications, Projects, Resume, Contact Details, or Career Goals.";
